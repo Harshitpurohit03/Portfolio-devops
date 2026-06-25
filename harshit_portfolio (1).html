@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshit Purohit – Making Servers Behave Since 2021</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1A1208;
+  --paper:#F5F0E8;
+  --paper2:#EDE8DC;
+  --paper3:#E3DDCD;
+  --accent:#D4541A;
+  --accent2:#2A6B4A;
+  --accent3:#1C3F7A;
+  --warm:#8B6914;
+  --muted:#7A6F5E;
+  --border:#C8BFA8;
+  --ff-head:'Syne',sans-serif;
+  --ff-mono:'DM Mono',monospace;
+  --ff-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--ff-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  padding:0 clamp(1.5rem,5vw,4rem);
+  height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1.5px solid var(--border);
+  background:var(--paper);
+  position:sticky;top:0;z-index:99;
+}
+.nav-brand{font-family:var(--ff-head);font-size:15px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.nav-brand span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-badge{
+  font-family:var(--ff-mono);font-size:11px;
+  padding:4px 10px;border-radius:20px;
+  background:var(--accent2);color:#E8F5EE;
+  white-space:nowrap
+}
+
+/* ── HERO ── */
+#hero{
+  min-height:92vh;
+  padding:clamp(3rem,8vh,6rem) clamp(1.5rem,5vw,4rem) 3rem;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:4rem;align-items:center;
+  border-bottom:1.5px solid var(--border);
+}
+.hero-tag{
+  display:inline-block;
+  font-family:var(--ff-mono);font-size:11px;
+  padding:4px 12px;border:1.5px solid var(--border);border-radius:2px;
+  color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:1.25rem;background:var(--paper2)
+}
+h1{
+  font-family:var(--ff-head);
+  font-size:clamp(3rem,6vw,5.2rem);
+  font-weight:800;line-height:1.0;
+  letter-spacing:-0.04em;
+  margin-bottom:1rem;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{
+  font-size:clamp(1rem,1.5vw,1.15rem);
+  color:var(--muted);line-height:1.75;
+  max-width:520px;margin-bottom:2rem;
+}
+.hero-sub strong{color:var(--ink);font-weight:500}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:3px;
+  font-family:var(--ff-body);font-size:14px;font-weight:500;
+  text-decoration:none;border:1.5px solid transparent;transition:all .15s;
+  cursor:pointer
+}
+.btn-fill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-fill:hover{background:var(--accent);border-color:var(--accent)}
+.btn-ghost{border-color:var(--border);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--paper2);border-color:var(--ink)}
+
+/* HERO CARD */
+.hero-card{
+  background:var(--paper2);
+  border:1.5px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+}
+.hero-card-head{
+  padding:14px 16px;
+  border-bottom:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.hero-card-head-left{display:flex;align-items:center;gap:10px}
+.hc-dots{display:flex;gap:6px}
+.hc-dot{width:10px;height:10px;border-radius:50%}
+.hc-title{font-family:var(--ff-mono);font-size:11px;color:var(--muted)}
+.hero-card-body{padding:1.25rem 1.5rem;font-family:var(--ff-mono);font-size:12.5px;line-height:2}
+.t-c{color:var(--accent)}
+.t-g{color:var(--accent2)}
+.t-b{color:var(--accent3)}
+.t-m{color:var(--muted)}
+.t-w{color:var(--warm)}
+.blink{animation:bl 1s steps(1) infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── MARQUEE ── */
+.marquee-strip{
+  border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);
+  background:var(--ink);color:var(--paper);
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-inner{display:inline-flex;gap:0;animation:scroll 25s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:var(--ff-mono);font-size:12px;letter-spacing:0.08em;
+  padding:0 2rem;color:rgba(245,240,232,0.55)
+}
+.marquee-item b{color:var(--paper);font-weight:500}
+.marquee-sep{color:var(--accent);padding:0 0.5rem}
+
+/* ── SECTIONS ── */
+section{padding:5rem clamp(1.5rem,5vw,4rem)}
+.sec-eyebrow{
+  font-family:var(--ff-mono);font-size:11px;
+  color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:0.5rem;display:flex;align-items:center;gap:8px
+}
+.sec-eyebrow::before{content:'';display:block;width:20px;height:1.5px;background:var(--accent)}
+.sec-title{
+  font-family:var(--ff-head);font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:800;letter-spacing:-0.03em;margin-bottom:0.5rem;line-height:1.1
+}
+.sec-desc{color:var(--muted);font-size:15px;max-width:500px;margin-bottom:3rem;line-height:1.75}
+
+/* ── NUMBERS STRIP ── */
+#numbers{background:var(--paper2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);padding:3rem clamp(1.5rem,5vw,4rem)}
+.numbers-grid{display:flex;gap:0;flex-wrap:wrap}
+.number-item{
+  flex:1;min-width:160px;
+  padding:1.5rem 2rem;
+  border-right:1.5px solid var(--border);
+}
+.number-item:last-child{border-right:none}
+.num-val{font-family:var(--ff-head);font-size:3rem;font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--ink)}
+.num-val sup{font-size:1.5rem;vertical-align:super}
+.num-label{font-size:12px;color:var(--muted);margin-top:4px}
+.num-note{font-family:var(--ff-mono);font-size:10px;color:var(--accent);margin-top:2px}
+
+/* ── SKILLS ── */
+#skills{background:var(--paper)}
+.skills-layout{display:grid;grid-template-columns:280px 1fr;gap:4rem;align-items:start}
+.skills-sidebar{}
+.skills-sidebar p{font-size:14px;color:var(--muted);line-height:1.75}
+.skills-sidebar p + p{margin-top:1rem}
+.skills-grid{display:flex;flex-direction:column;gap:2rem}
+.skill-row{}
+.skill-row-label{
+  font-family:var(--ff-mono);font-size:11px;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:0.75rem;padding-bottom:0.5rem;
+  border-bottom:1px solid var(--border)
+}
+.skill-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  font-size:13px;padding:5px 12px;border-radius:2px;
+  border:1.5px solid var(--border);background:var(--paper2);
+  color:var(--ink);font-weight:400;
+  transition:all .15s
+}
+.pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill.hot{border-color:var(--accent);color:var(--accent);background:rgba(212,84,26,0.06)}
+.pill.hot:hover{background:var(--accent);color:var(--paper)}
+.pill.cool{border-color:var(--accent3);color:var(--accent3);background:rgba(28,63,122,0.06)}
+.pill.cool:hover{background:var(--accent3);color:var(--paper)}
+.pill.grow{border-color:var(--accent2);color:var(--accent2);background:rgba(42,107,74,0.06)}
+.pill.grow:hover{background:var(--accent2);color:var(--paper)}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--paper2);border-top:1.5px solid var(--border)}
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-entry{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:3rem;padding:2.5rem 0;
+  border-bottom:1.5px solid var(--border)
+}
+.exp-entry:last-child{border-bottom:none}
+.exp-meta{}
+.exp-period{font-family:var(--ff-mono);font-size:11px;color:var(--accent);letter-spacing:0.06em;margin-bottom:6px}
+.exp-co{font-size:13px;color:var(--muted);line-height:1.5}
+.exp-body{}
+.exp-role{font-family:var(--ff-head);font-size:1.25rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:1rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.exp-bullets li{font-size:14px;color:var(--muted);padding-left:1.25rem;position:relative;line-height:1.65}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:12px;top:2px}
+.exp-bullets li strong{color:var(--ink);font-weight:500}
+
+/* ── PROJECTS ── */
+#projects{background:var(--paper)}
+.projects-list{display:flex;flex-direction:column;gap:0}
+.proj-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1.5px solid var(--border);
+  border-radius:4px;margin-bottom:1rem;overflow:hidden
+}
+.proj-row.wide{grid-template-columns:1fr}
+.proj-main{padding:2rem;border-right:1.5px solid var(--border)}
+.proj-row.wide .proj-main{border-right:none}
+.proj-side{padding:2rem;background:var(--paper2)}
+.proj-num{font-family:var(--ff-mono);font-size:11px;color:var(--muted);margin-bottom:8px}
+.proj-name{font-family:var(--ff-head);font-size:1.1rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px}
+.proj-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.proj-tag-row{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-family:var(--ff-mono);font-size:10px;padding:2px 8px;border-radius:2px;background:var(--paper3);border:1px solid var(--border);color:var(--muted)}
+.proj-detail-label{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;font-family:var(--ff-mono)}
+.proj-detail-text{font-size:13px;color:var(--ink);line-height:1.65}
+.proj-badge{
+  display:inline-block;font-family:var(--ff-mono);font-size:10px;
+  padding:3px 8px;border-radius:2px;margin-bottom:12px
+}
+.pb-prod{background:rgba(212,84,26,0.1);color:var(--accent);border:1px solid rgba(212,84,26,0.25)}
+.pb-aws{background:rgba(28,63,122,0.1);color:var(--accent3);border:1px solid rgba(28,63,122,0.25)}
+.pb-sec{background:rgba(42,107,74,0.1);color:var(--accent2);border:1px solid rgba(42,107,74,0.25)}
+
+/* ── FUN SECTION ── */
+#fun{
+  background:var(--ink);color:var(--paper);
+  padding:5rem clamp(1.5rem,5vw,4rem);
+  border-top:1.5px solid var(--border)
+}
+#fun .sec-eyebrow{color:#E8A87C}
+#fun .sec-eyebrow::before{background:#E8A87C}
+#fun .sec-title{color:var(--paper)}
+#fun .sec-desc{color:rgba(245,240,232,0.6)}
+.fun-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.fun-card{
+  border:1px solid rgba(245,240,232,0.12);
+  border-radius:4px;padding:1.5rem;
+  background:rgba(245,240,232,0.04)
+}
+.fun-icon{font-size:22px;margin-bottom:0.75rem}
+.fun-title{font-family:var(--ff-head);font-size:15px;font-weight:700;color:var(--paper);margin-bottom:6px}
+.fun-text{font-size:13px;color:rgba(245,240,232,0.55);line-height:1.65}
+.fun-text strong{color:rgba(245,240,232,0.85);font-weight:500}
+
+/* ── CONTACT ── */
+#contact{background:var(--paper2);border-top:1.5px solid var(--border)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-left .sec-title{font-size:clamp(2rem,4vw,3rem)}
+.contact-left p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:1.5rem}
+.contact-links{display:flex;flex-direction:column;gap:0}
+.cl-item{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 0;border-bottom:1px solid var(--border);
+  text-decoration:none;color:var(--ink);
+  font-size:14px;transition:color .15s
+}
+.cl-item:first-child{border-top:1px solid var(--border)}
+.cl-item:hover{color:var(--accent)}
+.cl-item:hover .cl-label{color:var(--accent)}
+.cl-icon{font-family:var(--ff-mono);font-size:13px;color:var(--muted);width:20px;text-align:center}
+.cl-label{font-family:var(--ff-mono);font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-left:auto}
+.contact-right{}
+.cf-title{font-family:var(--ff-head);font-size:1.1rem;font-weight:700;margin-bottom:1.5rem}
+.cf-group{margin-bottom:1rem}
+.cf-label{font-family:var(--ff-mono);font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+.cf-input,.cf-textarea{
+  width:100%;padding:10px 14px;
+  background:var(--paper);border:1.5px solid var(--border);border-radius:3px;
+  font-family:var(--ff-body);font-size:14px;color:var(--ink);
+  outline:none;transition:border-color .15s
+}
+.cf-input:focus,.cf-textarea:focus{border-color:var(--ink)}
+.cf-textarea{min-height:100px;resize:vertical}
+.cf-btn{
+  padding:12px 24px;background:var(--ink);color:var(--paper);
+  border:none;border-radius:3px;font-family:var(--ff-body);
+  font-size:14px;font-weight:500;cursor:pointer;transition:background .15s
+}
+.cf-btn:hover{background:var(--accent)}
+
+/* ── FOOTER ── */
+footer{
+  padding:1.5rem clamp(1.5rem,5vw,4rem);
+  border-top:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--paper)
+}
+.footer-left{font-family:var(--ff-mono);font-size:11px;color:var(--muted)}
+.footer-right{font-family:var(--ff-mono);font-size:11px;color:var(--muted)}
+.footer-right span{color:var(--accent)}
+
+/* ── CERT ── */
+#certs{background:var(--paper2);border-top:1.5px solid var(--border)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.cert-card{
+  border:1.5px solid var(--border);border-radius:4px;
+  padding:1.5rem;background:var(--paper);
+  display:flex;align-items:flex-start;gap:14px
+}
+.cert-seal{
+  width:44px;height:44px;border-radius:3px;
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;background:var(--paper2)
+}
+.cert-name{font-family:var(--ff-head);font-size:15px;font-weight:700;margin-bottom:3px}
+.cert-issuer{font-size:12px;color:var(--muted)}
+.cert-year{font-family:var(--ff-mono);font-size:11px;color:var(--accent);margin-top:5px}
+
+@media(max-width:800px){
+  #hero{grid-template-columns:1fr;gap:2rem}
+  .hero-card{display:none}
+  .skills-layout{grid-template-columns:1fr}
+  .exp-entry{grid-template-columns:1fr;gap:0.5rem}
+  .proj-row{grid-template-columns:1fr}
+  .proj-main{border-right:none;border-bottom:1.5px solid var(--border)}
+  .fun-grid{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .numbers-grid{flex-direction:column}
+  .number-item{border-right:none;border-bottom:1.5px solid var(--border);padding:1rem 0}
+  footer{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Harshit<span>.</span></span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Say hi</a></li>
+  </ul>
+  <span class="nav-badge">Open to roles</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-tag">DevOps / Infrastructure Engineer · Udaipur, India</div>
+    <h1>I keep your<br><em>servers</em><br>from crying.</h1>
+    <p class="hero-sub">
+      <strong>Harshit Purohit.</strong> I build cloud-native infrastructure for government portals that actual citizens depend on — AKS clusters, WAF hardening, CI/CD pipelines, and observability stacks that tell you <em>exactly</em> what broke at 2 AM (before your manager does).
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:harshitpurohit44@gmail.com" class="btn btn-fill">Let's talk →</a>
+      <a href="https://linkedin.com/in/harshitpurohit03" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-head">
+      <div class="hero-card-head-left">
+        <div class="hc-dots">
+          <div class="hc-dot" style="background:#FF5F56"></div>
+          <div class="hc-dot" style="background:#FFBD2E"></div>
+          <div class="hc-dot" style="background:#27C93F"></div>
+        </div>
+        <span class="hc-title">prod-cluster — zsh</span>
+      </div>
+    </div>
+    <div class="hero-card-body">
+      <div><span class="t-g">harshit</span><span class="t-m">@aks-prod</span><span class="t-m"> ~ </span><span class="t-c">$</span> kubectl get nodes</div>
+      <div><span class="t-m">NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STATUS&nbsp;&nbsp;&nbsp;ROLES</span></div>
+      <div><span class="t-g">aks-sys-001&nbsp;&nbsp;&nbsp;Ready&nbsp;&nbsp;&nbsp;&nbsp;control-plane</span></div>
+      <div><span class="t-g">aks-wrk-001&nbsp;&nbsp;&nbsp;Ready&nbsp;&nbsp;&nbsp;&nbsp;worker</span></div>
+      <div><span class="t-g">aks-wrk-002&nbsp;&nbsp;&nbsp;Ready&nbsp;&nbsp;&nbsp;&nbsp;worker</span></div>
+      <div><span class="t-g">aks-wrk-003&nbsp;&nbsp;&nbsp;Ready&nbsp;&nbsp;&nbsp;&nbsp;worker</span></div>
+      <div style="margin-top:4px"><span class="t-g">harshit</span><span class="t-m">@aks-prod</span><span class="t-m"> ~ </span><span class="t-c">$</span> az waf-policy show --name pcp-main-waf</div>
+      <div><span class="t-b">geo-restriction:</span> <span class="t-g">IN only ✓</span></div>
+      <div><span class="t-b">rate-limiting:</span> <span class="t-g">active ✓</span></div>
+      <div><span class="t-b">bot-blocking:</span> <span class="t-g">active ✓</span></div>
+      <div><span class="t-b">owasp-drs:</span> <span class="t-g">2.1 ✓</span></div>
+      <div style="margin-top:4px"><span class="t-g">harshit</span><span class="t-m">@aks-prod</span><span class="t-m"> ~ </span><span class="t-c">$</span> <span class="blink">▌</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    <span class="marquee-item"><b>Azure AKS</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>OpenShift</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Jenkins</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Grafana + Loki + Tempo</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>RabbitMQ</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>WAF Hardening</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Helm</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Terraform</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>AWS Lambda + ECS</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>OpenTelemetry</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <!-- repeat for seamless loop -->
+    <span class="marquee-item"><b>Azure AKS</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>OpenShift</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Jenkins</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Grafana + Loki + Tempo</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>RabbitMQ</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>WAF Hardening</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Helm</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>Terraform</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>AWS Lambda + ECS</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+    <span class="marquee-item"><b>OpenTelemetry</b></span><span class="marquee-item"><span class="marquee-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div id="numbers">
+  <div class="numbers-grid">
+    <div class="number-item">
+      <div class="num-val">2<sup>+</sup></div>
+      <div class="num-label">Years in production</div>
+      <div class="num-note">no "hello world" here</div>
+    </div>
+    <div class="number-item">
+      <div class="num-val">3</div>
+      <div class="num-label">Cloud platforms</div>
+      <div class="num-note">Azure · AWS · OCI</div>
+    </div>
+    <div class="number-item">
+      <div class="num-val">13<sup>+</sup></div>
+      <div class="num-label">Microservices under care</div>
+      <div class="num-note">all of them .NET, naturally</div>
+    </div>
+    <div class="number-item">
+      <div class="num-val">0</div>
+      <div class="num-label">Production outages caused</div>
+      <div class="num-note">knock on wood 🤞</div>
+    </div>
+    <div class="number-item">
+      <div class="num-val">1</div>
+      <div class="num-label">OCI certification</div>
+      <div class="num-note">framed and on the wall</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-eyebrow">what I bring</div>
+  <h2 class="sec-title">Skills that actually ship.</h2>
+  <p class="sec-desc">Not a StackOverflow copy-paster. These are earned in production, with real government traffic on the line.</p>
+  <div class="skills-layout">
+    <div class="skills-sidebar">
+      <p>I'm a DevOps engineer who believes <em>the best infrastructure is the kind nobody notices</em> — until it's gone.</p>
+      <p>I've debugged things compiled into DLLs with hardcoded IPs. I've fixed WAF rules blocking Java at 3 PM on a Friday. I've traced a crash-loop to a single invalid YAML key in a Helm chart. <strong>This is my life and I love it.</strong></p>
+      <p style="margin-top:1rem;font-family:var(--ff-mono);font-size:11px;color:var(--accent)">🔥 = daily driver &nbsp;·&nbsp; 🔵 = strong &nbsp;·&nbsp; 🌱 = growing</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <div class="skill-row-label">Cloud & Infrastructure</div>
+        <div class="skill-pills">
+          <span class="pill hot">Azure AKS 🔥</span>
+          <span class="pill hot">Azure AGC / WAF 🔥</span>
+          <span class="pill cool">AWS EC2 + ECS 🔵</span>
+          <span class="pill cool">AWS Lambda 🔵</span>
+          <span class="pill cool">Azure Blob Storage 🔵</span>
+          <span class="pill">OCI</span>
+          <span class="pill">Azure ACR</span>
+          <span class="pill">Azurite</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">Containers & Orchestration</div>
+        <div class="skill-pills">
+          <span class="pill hot">Kubernetes 🔥</span>
+          <span class="pill hot">Helm 🔥</span>
+          <span class="pill hot">Docker 🔥</span>
+          <span class="pill cool">Red Hat OpenShift 🔵</span>
+          <span class="pill cool">IBM OpenShift 🔵</span>
+          <span class="pill">K3s</span>
+          <span class="pill">Rancher</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">CI/CD</div>
+        <div class="skill-pills">
+          <span class="pill hot">Jenkins 🔥</span>
+          <span class="pill hot">GitLab CI/CD 🔥</span>
+          <span class="pill cool">GitHub Actions 🔵</span>
+          <span class="pill">Trivy</span>
+          <span class="pill">SonarQube</span>
+          <span class="pill">SVN</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">Observability</div>
+        <div class="skill-pills">
+          <span class="pill hot">Grafana 🔥</span>
+          <span class="pill hot">Prometheus 🔥</span>
+          <span class="pill hot">Loki 🔥</span>
+          <span class="pill hot">Tempo 🔥</span>
+          <span class="pill hot">OpenTelemetry 🔥</span>
+          <span class="pill cool">ELK Stack 🔵</span>
+          <span class="pill">VictoriaMetrics</span>
+          <span class="pill">Grafana Alloy</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">Messaging & Storage</div>
+        <div class="skill-pills">
+          <span class="pill hot">RabbitMQ 🔥</span>
+          <span class="pill cool">Redis 🔵</span>
+          <span class="pill cool">Azure Blob 🔵</span>
+          <span class="pill">S3</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-label">Scripting & IaC</div>
+        <div class="skill-pills">
+          <span class="pill hot">Bash 🔥</span>
+          <span class="pill cool">Python 🔵</span>
+          <span class="pill cool">YAML (obviously) 🔵</span>
+          <span class="pill">PowerShell</span>
+          <span class="pill grow">Terraform 🌱</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-eyebrow">work history</div>
+  <h2 class="sec-title">Where I've been.</h2>
+  <p class="sec-desc">Two roles, one company, increasingly less supervision — which is either a sign of trust or a staffing situation. Probably both.</p>
+  <div class="exp-list">
+    <div class="exp-entry">
+      <div class="exp-meta">
+        <div class="exp-period">Oct 2025 – Present</div>
+        <div class="exp-co">E-Connect Solutions Pvt. Ltd.<br>Udaipur, Rajasthan</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Associate DevOps Engineer</div>
+        <ul class="exp-bullets">
+          <li>Architected and managed production AKS clusters (multi-master, multi-worker) for the <strong>Punjab Citizen Portal</strong> on Azure — the thing that runs digipb.punjab.gov.in, serving actual Punjab citizens.</li>
+          <li>Configured <strong>Azure AGC WAF policy</strong> with geo-restriction (India-only), IP allowlisting, rate limiting, bot blocking, and payload size rules. Tuned the Java deserialization rule group to stop it being overly paranoid about legitimate traffic.</li>
+          <li>Built and maintained <strong>Jenkins CI/CD pipelines</strong> for .NET microservices and React micro-frontends, including CIFS deployment and dynamic branch selection via the Active Choices Plugin.</li>
+          <li>Set up <strong>Grafana dashboards</strong> for AKS cluster health and WAF telemetry; wired in Azure Monitor metrics for real-time alerting so we know before users do.</li>
+          <li>Deployed and maintained a dedicated <strong>RabbitMQ VM</strong> on RHEL 8.10 with persistent mounted disk, with AKS workloads in <code style="font-family:var(--ff-mono);font-size:12px;background:var(--paper3);padding:1px 5px;border-radius:2px">ucpprod</code> connecting to it via service endpoints.</li>
+          <li>Conducted an <strong>authorized external pentest</strong> on PCP production — WAF detection, TLS analysis, API surface mapping, security header audit — and delivered a prioritized findings report.</li>
+          <li>Managed <strong>GitLab production backups</strong> and ran local restore verification (because hope is not a backup strategy).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div class="exp-meta">
+        <div class="exp-period">Apr 2025 – Sep 2025</div>
+        <div class="exp-co">E-Connect Solutions Pvt. Ltd. (SIAA Team)<br>Udaipur, Rajasthan</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">DevOps Engineer Intern</div>
+        <ul class="exp-bullets">
+          <li>Led the <strong>Rajasthan Sampark production migration</strong> from IBM OpenShift to Red Hat OpenShift — resolved cascading failures including a NullReferenceException caused by a hardcoded Oracle DB IP compiled into a DLL (fixed without touching the DLL, via ASP.NET Core env var override).</li>
+          <li>Built the full <strong>LDA observability stack</strong> — OpenTelemetry, Tempo, Loki, Prometheus, Grafana Alloy — covering 13+ .NET microservices across two Windows IIS servers. Including fixing a Tempo crash-loop caused by an invalid <code style="font-family:var(--ff-mono);font-size:12px;background:var(--paper3);padding:1px 5px;border-radius:2px">local_blocks</code> processor config corrupting the WAL.</li>
+          <li>Deployed a web app on AWS using <strong>Lambda, ECS Fargate, and S3</strong> for static assets; configured CloudWatch monitoring and least-privilege IAM policies.</li>
+          <li>Debugged crash-looping AKS services using <strong>kubectl debug ephemeral sidecars</strong> — confirmed a missing health check endpoint in the new image (developer's bug, not infra, for once).</li>
+          <li>Wrote Bash and Python scripts to automate routine infra tasks; assisted in <strong>ELK stack setup</strong> for centralised log aggregation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-eyebrow">key projects</div>
+  <h2 class="sec-title">Things I'm proud of.</h2>
+  <p class="sec-desc">Production work, not side projects. Real traffic, real consequences, real satisfaction when it works.</p>
+  <div class="projects-list">
+    <div class="proj-row">
+      <div class="proj-main">
+        <span class="proj-badge pb-prod">Production · Azure</span>
+        <div class="proj-num">01 /</div>
+        <div class="proj-name">Punjab Citizen Portal – AKS & WAF Hardening</div>
+        <div class="proj-desc">Production multi-node AKS cluster with a fully custom WAF policy (DRS 2.1). Geo-restriction, IP allowlists, rate limits, bot rules, and Java deserialization tuning. Also set up Grafana dashboards for WAF telemetry and cluster health so the team has visibility instead of surprises.</div>
+        <div class="proj-tag-row">
+          <span class="ptag">Azure AKS</span><span class="ptag">AGC / WAF</span><span class="ptag">Grafana</span><span class="ptag">Azure Monitor</span><span class="ptag">OWASP DRS 2.1</span>
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-detail-label">The hard part</div>
+        <div class="proj-detail-text">Tuning the Java deserialization rule group to not block legitimate traffic while still protecting against actual exploits. WAF rules have opinions and they're not always right.</div>
+      </div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-main">
+        <span class="proj-badge pb-prod">Production · OpenShift</span>
+        <div class="proj-num">02 /</div>
+        <div class="proj-name">Sampark Platform – IBM → Red Hat OpenShift Migration</div>
+        <div class="proj-desc">Full production migration of Rajasthan Sampark from IBM OpenShift to RHOCP. Resolved a cascade of issues: disabled gateway routes, missing HAProxy annotations, hardcoded Oracle DB IPs compiled into DLLs (fixed with env var overrides — no code changes). Updated botdashboard and maplocation nginx proxy manifests for the new hostname.</div>
+        <div class="proj-tag-row">
+          <span class="ptag">RHOCP</span><span class="ptag">Nginx</span><span class="ptag">HAProxy</span><span class="ptag">ASP.NET Core</span><span class="ptag">OpenShift Routes</span>
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-detail-label">The hard part</div>
+        <div class="proj-detail-text">Diagnosing a NullReferenceException in a service whose Oracle DB IP was baked into the compiled DLL. Fixed it by injecting the correct config via environment variables — no redeploy of the binary required.</div>
+      </div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-main">
+        <span class="proj-badge pb-prod">Production · Observability</span>
+        <div class="proj-num">03 /</div>
+        <div class="proj-name">LDA Observability Stack</div>
+        <div class="proj-desc">End-to-end distributed tracing and log aggregation for 13+ .NET microservices on Windows IIS. Deployed Grafana Alloy agents on Windows servers, Loki/Tempo/Prometheus on Docker Compose, with Nginx HTTPS proxy and OCI firewall workarounds. Fixed a Tempo crash-loop caused by a corrupted metrics WAL from an invalid processor config.</div>
+        <div class="proj-tag-row">
+          <span class="ptag">OpenTelemetry</span><span class="ptag">Tempo</span><span class="ptag">Loki</span><span class="ptag">Prometheus</span><span class="ptag">Grafana Alloy</span><span class="ptag">Docker Compose</span>
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-detail-label">The hard part</div>
+        <div class="proj-detail-text">Getting Grafana Alloy to run reliably as Windows agents while routing logs and traces to a remote Linux server — with OCI firewall rules that had strong opinions about what could leave the network.</div>
+      </div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-main">
+        <span class="proj-badge pb-sec">Security · Authorized</span>
+        <div class="proj-num">04 /</div>
+        <div class="proj-name">PCP Production Penetration Test</div>
+        <div class="proj-desc">Authorized external pentest against digipb.punjab.gov.in. Covered WAF detection and evasion analysis, TLS/SSL configuration audit, security header review, API surface mapping, reconnaissance, and subdomain enumeration. Delivered a prioritized findings report with remediation guidance.</div>
+        <div class="proj-tag-row">
+          <span class="ptag">Reconnaissance</span><span class="ptag">WAF Analysis</span><span class="ptag">API Mapping</span><span class="ptag">TLS Audit</span><span class="ptag">Security Headers</span>
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-detail-label">The interesting part</div>
+        <div class="proj-detail-text">Building the WAF and then testing it yourself is a genuinely useful feedback loop. Turns out, I'm pretty good at finding gaps I didn't intentionally leave.</div>
+      </div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-main">
+        <span class="proj-badge pb-aws">CI/CD Pipeline</span>
+        <div class="proj-num">05 /</div>
+        <div class="proj-name">Secure CI/CD with Container Scanning</div>
+        <div class="proj-desc">Build → Trivy container scan → SonarQube quality gate → Kubernetes deployment. Includes Jenkins Active Choices Plugin for dynamic branch selection, CIFS-based IIS deployment for .NET workloads, and PowerShell remoting for app pool management on Windows servers.</div>
+        <div class="proj-tag-row">
+          <span class="ptag">Jenkins</span><span class="ptag">Trivy</span><span class="ptag">SonarQube</span><span class="ptag">CIFS</span><span class="ptag">PowerShell</span>
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-detail-label">The fun part</div>
+        <div class="proj-detail-text">Making Jenkins do dynamic branch selection with Active Choices is one of those things where you spend 2 hours on it and then feel unreasonably satisfied for a week.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN SECTION -->
+<section id="fun">
+  <div class="sec-eyebrow">the real me</div>
+  <h2 class="sec-title" style="color:var(--paper)">Beyond the YAML.</h2>
+  <p class="sec-desc">Things my resume doesn't mention but that come out in the first week of working together.</p>
+  <div class="fun-grid">
+    <div class="fun-card">
+      <div class="fun-icon">🔍</div>
+      <div class="fun-title">Pathologically curious about root causes</div>
+      <div class="fun-text">I don't restart pods and move on. I want to know <strong>why</strong> it crashed. This has occasionally taken longer than just restarting, but I always know exactly what happened.</div>
+    </div>
+    <div class="fun-card">
+      <div class="fun-icon">📄</div>
+      <div class="fun-title">Prefers Helm fixes over kubectl patch</div>
+      <div class="fun-text">Because <strong>what you don't track in Git didn't happen</strong>. Hot-patching production feels like lying to your future self, and I have enough to apologize to that person about already.</div>
+    </div>
+    <div class="fun-card">
+      <div class="fun-icon">🤫</div>
+      <div class="fun-title">The "it's probably a config issue" guy</div>
+      <div class="fun-text">Nine times out of ten, the mystery bug is not a mystery — it's a <strong>stale secret, a wrong env var, or a YAML indentation</strong>. I've made peace with this. It's humbling and fast.</div>
+    </div>
+    <div class="fun-card">
+      <div class="fun-icon">📐</div>
+      <div class="fun-title">Minimal solutions over over-engineering</div>
+      <div class="fun-text">Surgical and small. Adding a sidecar proxy to avoid rewriting nginx config is a win. Installing a service mesh to fix a hostname is not. <strong>Complexity is a liability.</strong></div>
+    </div>
+    <div class="fun-card">
+      <div class="fun-icon">🕐</div>
+      <div class="fun-title">Has debugged things at 2 AM</div>
+      <div class="fun-text">Production doesn't respect working hours. Neither do Kubernetes crash-loops. I've been that person with the laptop on the bed <strong>running kubectl describe pod</strong> while everyone else sleeps.</div>
+    </div>
+    <div class="fun-card">
+      <div class="fun-icon">📈</div>
+      <div class="fun-title">Graphs as emotional support</div>
+      <div class="fun-text">A Grafana dashboard that shows everything is green is genuinely calming. I've built them for systems nobody asked to monitor just because <strong>the not-knowing felt worse</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="sec-eyebrow">credentials</div>
+  <h2 class="sec-title">The paperwork.</h2>
+  <p class="sec-desc">Official stamps that confirm what the production logs already knew.</p>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-seal">☁️</div>
+      <div>
+        <div class="cert-name">OCI DevOps Professional</div>
+        <div class="cert-issuer">Oracle Cloud Infrastructure</div>
+        <div class="cert-year">2025 · Certified</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-seal">🎓</div>
+      <div>
+        <div class="cert-name">B.Tech — Computer Science</div>
+        <div class="cert-issuer">Sir Padampat Singhania University, Udaipur</div>
+        <div class="cert-year">2021 – 2025 · Graduated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="sec-eyebrow">contact</div>
+      <h2 class="sec-title" style="font-size:clamp(2rem,4vw,3rem)">Let's build something that doesn't page you at 3 AM.</h2>
+      <p>Open to DevOps, infrastructure, and SRE roles — especially ones where I'd own meaningful production systems. Also happy to just chat about Kubernetes war stories, WAF tuning, or observability philosophy.</p>
+      <p>I respond faster than most CI pipelines. Usually.</p>
+      <div class="contact-links">
+        <a href="mailto:harshitpurohit44@gmail.com" class="cl-item">
+          <span class="cl-icon">@</span>
+          <span>harshitpurohit44@gmail.com</span>
+          <span class="cl-label">Email</span>
+        </a>
+        <a href="tel:+918619130695" class="cl-item">
+          <span class="cl-icon">↗</span>
+          <span>+91 86191 30695</span>
+          <span class="cl-label">Phone</span>
+        </a>
+        <a href="https://linkedin.com/in/harshitpurohit03" target="_blank" rel="noopener" class="cl-item">
+          <span class="cl-icon">in</span>
+          <span>linkedin.com/in/harshitpurohit03</span>
+          <span class="cl-label">LinkedIn</span>
+        </a>
+        <div class="cl-item" style="cursor:default">
+          <span class="cl-icon">⌖</span>
+          <span>Udaipur, Rajasthan, India</span>
+          <span class="cl-label">Location</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="cf-title">Leave a message</div>
+      <div id="cf-success" style="display:none;padding:1.25rem;background:rgba(42,107,74,0.08);border:1.5px solid rgba(42,107,74,0.3);border-radius:4px;margin-bottom:1rem">
+        <div style="font-family:var(--ff-head);font-size:15px;font-weight:700;color:var(--accent2);margin-bottom:4px">Message sent ✓</div>
+        <div style="font-size:13px;color:var(--muted)">Got it — Harshit will get back to you faster than a pod restart.</div>
+      </div>
+      <div id="cf-error" style="display:none;padding:1.25rem;background:rgba(180,50,30,0.06);border:1.5px solid rgba(180,50,30,0.25);border-radius:4px;margin-bottom:1rem">
+        <div style="font-family:var(--ff-head);font-size:15px;font-weight:700;color:var(--accent);margin-bottom:4px">Something went wrong ✗</div>
+        <div style="font-size:13px;color:var(--muted)">Formspree hiccuped. Try emailing directly at harshitpurohit44@gmail.com</div>
+      </div>
+      <form id="contact-form">
+        <div class="cf-group">
+          <label class="cf-label" for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" class="cf-input" placeholder="Who's asking?" required>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label" for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" class="cf-input" placeholder="where should I reply?" required>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label" for="cf-msg">What's up</label>
+          <textarea id="cf-msg" name="message" class="cf-textarea" placeholder="Job offer, collaboration, infra question, kubernetes trauma — all welcome." required></textarea>
+        </div>
+        <button type="submit" class="cf-btn" id="cf-submit">Send it →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 Harshit Purohit · Udaipur, India</div>
+  <div class="footer-right">Built with HTML · No frameworks harmed · <span>servers still running</span></div>
+</footer>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var btn = document.getElementById('cf-submit');
+  var successBox = document.getElementById('cf-success');
+  var errorBox = document.getElementById('cf-error');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  successBox.style.display = 'none';
+  errorBox.style.display = 'none';
+  try {
+    var res = await fetch('https://formspree.io/f/xojoejqn', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(this)
+    });
+    if (res.ok) {
+      successBox.style.display = 'block';
+      this.reset();
+      btn.textContent = 'Sent ✓';
+    } else {
+      throw new Error('non-ok');
+    }
+  } catch(err) {
+    errorBox.style.display = 'block';
+    btn.textContent = 'Send it →';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
